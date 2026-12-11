@@ -3,7 +3,7 @@ import os
 import dotenv
 from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
-from langchain.messages import HumanMessage
+from langchain.messages import AIMessage, HumanMessage
 from rich import print
 
 
@@ -23,7 +23,10 @@ agent = create_agent(
 
 # response = model.invoke('What is the capital of the Moon?')
 response = agent.invoke({
-    'messages': [HumanMessage(content='What is the capital of the Moon?')]
+    'messages': [HumanMessage(content='What is the capital of the Moon?'), 
+                 AIMessage(content='The capital of the Moon is Luna City'),
+                 HumanMessage(content='Tell me more about Luna City?')]
 })
 
 print(response['messages'][-1].content)
+print(response)
