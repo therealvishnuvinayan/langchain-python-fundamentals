@@ -5,9 +5,16 @@ from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
 from langchain.messages import AIMessage, HumanMessage
 from rich import print
+from pydantic import BaseModel, Field
 
 
 dotenv.load_dotenv()
+
+class CapitalInfo(BaseModel):
+    name: str = Field(..., description="The name of the capital city")
+    location: str = Field(..., description="Where it is based")
+    vibe: str = Field(..., description="2-3 words to describe the vibe of the city")
+    economy: str = Field(..., description="2-3 words to describe the economy of the city")
 
 if not os.getenv("OPENAI_API_KEY"):
     raise ValueError("OPENAI_API_KEY environment variable is not set.")
@@ -42,31 +49,38 @@ Economy: 2-3 words to describe the economy of the city
 agent = create_agent(
     model="openai:gpt-5.4-mini",
     system_prompt=system_prompt,
+    response_format=CapitalInfo
 )
 
+question = HumanMessage(content="What is the capital of the Moon?")
+
+response = agent.invoke({"messages": [question]})
+print(response['structured_response'].name)
+
 # response = model.invoke('What is the capital of the Moon?')
-response = agent.invoke(
-    {
-        "messages": [
-            HumanMessage(content="What is the capital of the Moon?"),
-            AIMessage(content="The capital of the Moon is Luna City"),
-            HumanMessage(content="Tell me more about Luna City?"),
-        ]
-    }
-)
+# response = agent.invoke(
+#     {
+#         "messages": [
+#             HumanMessage(content="What is the capital of the Moon?"),
+#             AIMessage(content="The capital of the Moon is Luna City"),
+#             HumanMessage(content="Tell me more about Luna City?"),
+#         ]
+#     }
+# )
 
 # print(response['messages'][-1].content)
 # print(response)
 
-for token, metadata in agent.stream(
-    {
-        "messages": [
-            HumanMessage(content="What is the capital of the Moon?"),
-            AIMessage(content="The capital of the Moon is Luna City"),
-            HumanMessage(content="Tell me more about Luna City?"),
-        ]
-    },
-    stream_mode="messages",
-):
-    if token.content:
-        print(token.content, end="", flush=True)
+# for token, metadata in agent.stream(
+#     {
+#         "messages": [
+#             HumanMessage(content="What is the capital of the Moon?"),
+#             AIMessage(content="The capital of the Moon is Luna City"),
+#             HumanMessage(content="Tell me more about Luna City?"),
+#         ]
+#     },
+#     stream_mode="messages",
+# ):
+#     if token.content:
+#         print(token.content, end="", flush=True)
+
