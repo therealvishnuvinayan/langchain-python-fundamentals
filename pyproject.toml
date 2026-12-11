@@ -12,6 +12,7 @@ dependencies = [
     "langchain-openai>=1.8.8",
     "python-dotenv>=1.2.4",
     "rich>=15.0.0",
+    "tavily-python>=0.8.5",
 ]
 
 [project.scripts]
