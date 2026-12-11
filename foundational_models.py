@@ -28,5 +28,15 @@ response = agent.invoke({
                  HumanMessage(content='Tell me more about Luna City?')]
 })
 
-print(response['messages'][-1].content)
-print(response)
+# print(response['messages'][-1].content)
+# print(response)
+
+for token, metadata in agent.stream(
+    {'messages': [HumanMessage(content='What is the capital of the Moon?'), 
+                 AIMessage(content='The capital of the Moon is Luna City'),
+                 HumanMessage(content='Tell me more about Luna City?')]
+    },
+    stream_mode='messages'
+):
+    if token.content:
+        print(token.content, end='', flush=True)
