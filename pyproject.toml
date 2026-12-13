@@ -10,8 +10,11 @@ requires-python = ">=3.14"
 dependencies = [
     "ipywidgets>=8.1.9",
     "langchain>=1.6.0",
+    "langchain-mcp-adapters>=0.3.2",
     "langchain-openai>=1.8.8",
+    "mcp>=1,<2",
     "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
     "rich>=15.0.0",
     "tavily-python>=0.8.5",
 ]

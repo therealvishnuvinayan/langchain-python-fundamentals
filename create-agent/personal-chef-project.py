@@ -6,6 +6,7 @@ from langchain.messages import HumanMessage
 from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 from tavily import TavilyClient
+from rich import print
 
 dotenv.load_dotenv()
 
